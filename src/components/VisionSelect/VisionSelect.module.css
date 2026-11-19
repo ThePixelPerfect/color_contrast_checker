@@ -1,0 +1,54 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.select {
+  height: 26px;
+  padding: 0 26px 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--control);
+  box-shadow: var(--shadow-control);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease);
+}
+
+.select:hover {
+  background: var(--control-hover);
+}
+
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* 16px stops iOS Safari zooming in when the select is focused. */
+@media (max-width: 760px) {
+  .label {
+    font-size: var(--text-md);
+  }
+  .select {
+    height: 32px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+}

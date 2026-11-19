@@ -1,0 +1,95 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-6);
+  border-right: 1px solid var(--border);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.previewBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.previewTitle {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.simulated {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.previewActions {
+  margin-left: auto;
+}
+
+/* Desktop and tablet landscape: a fixed-height workspace where each side scrolls on its own. */
+@media (min-width: 761px) {
+  .app {
+    height: 100vh;
+    height: 100dvh;
+  }
+  .panel {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 761px) {
+  .main {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+  .panel {
+    padding: var(--space-5);
+  }
+}
+
+/* Phones and tablets in portrait: one column, preview below the results. */
+@media (max-width: 760px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    gap: 28px;
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .previewBar {
+    padding-left: var(--space-4);
+  }
+  .preview {
+    min-height: 80vh;
+  }
+}
