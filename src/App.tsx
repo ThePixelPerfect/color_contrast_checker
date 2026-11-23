@@ -13,7 +13,7 @@ import { contrastRatio, formatRatio, getContrastReport } from './lib/contrast';
 import { simulateVision, type VisionMode } from './lib/vision';
 
 /** Ink blue on warm paper: 6.09:1, so the first view shows both passing and failing levels. */
-const DEFAULT_COLORS: ColorPair = { foreground: '#3d5a80', background: '#f1eee6' };
+const DEFAULT_COLORS: ColorPair = { foreground: '#3d5a80', background: '#fff' };
 
 export default function App() {
   const { theme, toggle: toggleTheme } = useTheme();
