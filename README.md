@@ -40,6 +40,10 @@ src/
   styles/theme.css  design tokens for both themes
 ```
 
+### Color format
+
+Colors are stored as `#rrggbb` (lowercase, six digits). `parseHex` normalizes all input to that form, so `#fff` becomes `#ffffff` before any calculation. Constants in the code, such as the default colors, should use the full form too: the native color picker only accepts `#rrggbb`.
+
 ### Color vision simulation
 
 Protanopia, deuteranopia and tritanopia use the full-severity matrices from Machado, Oliveira & Fernandes (2009), applied in linear RGB. Achromatopsia maps each color to a grey of the same relative luminance, so its simulated ratio matches the real one. The simulation transforms the two colors themselves, so the preview is exact and needs no image filters. The ratio and WCAG results always describe the real colors.
