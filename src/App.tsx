@@ -12,8 +12,11 @@ import type { ColorPair, HexColor } from './lib/color';
 import { contrastRatio, formatRatio, getContrastReport } from './lib/contrast';
 import { simulateVision, type VisionMode } from './lib/vision';
 
-/** Ink blue on warm paper: 6.09:1, so the first view shows both passing and failing levels. */
-const DEFAULT_COLORS: ColorPair = { foreground: '#3d5a80', background: '#fff' };
+/**
+ * Ink blue on white: 7.06:1. Always store the normalized 6-digit form: the color picker
+ * only accepts `#rrggbb`, and the HEX field shows these digits as-is.
+ */
+const DEFAULT_COLORS: ColorPair = { foreground: '#3d5a80', background: '#ffffff' };
 
 export default function App() {
   const { theme, toggle: toggleTheme } = useTheme();

@@ -11,6 +11,13 @@ describe('parseHex', () => {
     expect(parseHex('a1C')).toBe('#aa11cc');
   });
 
+  it.each(['fff', 'FFF', '#fff', '#FFF', 'ffffff', 'FFFFFF', '#ffffff', '#FFFFFF'])(
+    'normalizes %s to #ffffff',
+    (input) => {
+      expect(parseHex(input)).toBe('#ffffff');
+    },
+  );
+
   it('ignores surrounding whitespace', () => {
     expect(parseHex('  #000  ')).toBe('#000000');
   });
@@ -34,6 +41,19 @@ describe('conversions', () => {
   it('round-trips between HEX and RGB', () => {
     expect(hexToRgb('#3d5a80')).toEqual({ r: 61, g: 90, b: 128 });
     expect(rgbToHex({ r: 61, g: 90, b: 128 })).toBe('#3d5a80');
+  });
+
+  it('expands shorthand before converting, so #fff is white and not #000fff', () => {
+    const white = { r: 255, g: 255, b: 255 };
+    for (const input of ['fff', 'FFF', '#fff', '#FFF', 'ffffff', 'FFFFFF', '#ffffff', '#FFFFFF']) {
+      expect(hexToRgb(input)).toEqual(white);
+    }
+    expect(hexToRgb('#a1C')).toEqual({ r: 0xaa, g: 0x11, b: 0xcc });
+  });
+
+  it('throws on input that is not a HEX color', () => {
+    expect(() => hexToRgb('ffff')).toThrow(RangeError);
+    expect(() => hexToRgb('red')).toThrow(RangeError);
   });
 
   it('clamps and rounds channels', () => {

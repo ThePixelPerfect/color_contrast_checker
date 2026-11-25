@@ -44,8 +44,14 @@ export function toHexDigits(color: HexColor): string {
   return color.slice(1).toUpperCase();
 }
 
-export function hexToRgb(color: HexColor): Rgb {
-  const n = Number.parseInt(color.slice(1), 16);
+/**
+ * Convert a HEX color to RGB channels. Shorthand and un-normalized input (`#fff`, `FFF`)
+ * is expanded first, so `#fff` is white rather than being read as `#000fff`.
+ */
+export function hexToRgb(color: string): Rgb {
+  const normalized = parseHex(color);
+  if (!normalized) throw new RangeError(`Invalid HEX color: "${color}"`);
+  const n = Number.parseInt(normalized.slice(1), 16);
   return { r: (n >> 16) & 0xff, g: (n >> 8) & 0xff, b: n & 0xff };
 }
 

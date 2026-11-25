@@ -1,3 +1,4 @@
+import { parseHex, type HexColor } from '../color';
 import { contrastRatio, formatRatio, getContrastReport, rateContrast, relativeLuminance } from '../contrast';
 
 describe('relativeLuminance', () => {
@@ -18,6 +19,21 @@ describe('contrastRatio', () => {
 
   it('is symmetric', () => {
     expect(contrastRatio('#3d5a80', '#f1eee6')).toBe(contrastRatio('#f1eee6', '#3d5a80'));
+  });
+
+  it.each([
+    ['3-digit, no #, lowercase', 'fff', '000'],
+    ['3-digit, no #, uppercase', 'FFF', '000'],
+    ['3-digit, with #, lowercase', '#fff', '#000'],
+    ['3-digit, with #, uppercase', '#FFF', '#000'],
+    ['6-digit, no #, lowercase', 'ffffff', '000000'],
+    ['6-digit, no #, uppercase', 'FFFFFF', '000000'],
+    ['6-digit, with #, lowercase', '#ffffff', '#000000'],
+    ['6-digit, with #, uppercase', '#FFFFFF', '#000000'],
+  ])('gives 21:1 for white on black written as %s', (_, light, dark) => {
+    const ratio = contrastRatio(dark as HexColor, light as HexColor);
+    expect(ratio).toBeCloseTo(21, 10);
+    expect(ratio).toBe(contrastRatio(parseHex(dark)!, parseHex(light)!));
   });
 
   it('matches well-known reference values', () => {

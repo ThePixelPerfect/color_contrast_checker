@@ -17,13 +17,14 @@ function resultFor(row: string, level: 'AA' | 'AAA') {
 }
 
 describe('App', () => {
-  it('shows the default pair with its ratio and mixed results', () => {
+  it('shows the default pair as normalized 6-digit HEX with its ratio and results', () => {
     render(<App />);
     expect(textField()).toHaveValue('3D5A80');
-    expect(backgroundField()).toHaveValue('F1EEE6');
-    expect(ratio()).toBe('6.09');
+    expect(backgroundField()).toHaveValue('FFFFFF');
+    expect(backgroundPicker()).toHaveValue('#ffffff');
+    expect(ratio()).toBe('7.06'); // white, not `#fff` misread as #000fff (1.18:1)
     expect(resultFor('Normal text', 'AA')).toMatch(/Pass/);
-    expect(resultFor('Normal text', 'AAA')).toMatch(/Fail/);
+    expect(resultFor('Normal text', 'AAA')).toMatch(/Pass/);
     expect(resultFor('Large text', 'AAA')).toMatch(/Pass/);
     expect(resultFor('UI components', 'AAA')).toMatch(/Not applicable/);
   });
@@ -32,15 +33,15 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
     await user.clear(textField());
-    expect(ratio()).toBe('6.09');
+    expect(ratio()).toBe('7.06');
     await user.type(textField(), '00');
-    expect(ratio()).toBe('6.09'); // incomplete: unchanged, nothing breaks
+    expect(ratio()).toBe('7.06'); // incomplete: unchanged, nothing breaks
     expect(textField()).not.toHaveAttribute('aria-invalid', 'true');
     await user.type(textField(), '0');
-    expect(ratio()).toBe('6.09'); // `000` could be the start of a 6-digit value: not applied yet
+    expect(ratio()).toBe('7.06'); // `000` could be the start of a 6-digit value: not applied yet
     await user.type(textField(), '000');
     expect(textPicker()).toHaveValue('#000000');
-    expect(ratio()).toBe('18.11'); // (0.8556 + 0.05) / 0.05
+    expect(ratio()).toBe('21.00');
     expect(resultFor('Normal text', 'AAA')).toMatch(/Pass/);
   });
 
@@ -48,12 +49,12 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
     await user.clear(backgroundField());
-    await user.type(backgroundField(), 'fff');
-    expect(backgroundPicker()).toHaveValue('#f1eee6');
+    await user.type(backgroundField(), 'abc');
+    expect(backgroundPicker()).toHaveValue('#ffffff');
     expect(backgroundField()).toHaveAccessibleDescription('Enter to apply');
     await user.keyboard('{Enter}');
-    expect(backgroundPicker()).toHaveValue('#ffffff');
-    expect(backgroundField()).toHaveValue('FFFFFF');
+    expect(backgroundPicker()).toHaveValue('#aabbcc');
+    expect(backgroundField()).toHaveValue('AABBCC');
   });
 
   it('applies 3-digit shorthand on blur', async () => {
@@ -85,7 +86,7 @@ describe('App', () => {
     await user.type(textField(), 'zz');
     expect(textField()).toHaveAttribute('aria-invalid', 'true');
     expect(textField()).toHaveAccessibleDescription('Use 0–9, A–F');
-    expect(ratio()).toBe('6.09');
+    expect(ratio()).toBe('7.06');
     await user.tab();
     expect(textField()).toHaveValue('3D5A80');
     expect(textField()).toHaveAttribute('aria-invalid', 'false');
@@ -110,10 +111,10 @@ describe('App', () => {
     render(<App />);
     screen.getByRole('button', { name: 'Swap text and background colors' }).focus();
     await user.keyboard('{Enter}');
-    expect(textField()).toHaveValue('F1EEE6');
+    expect(textField()).toHaveValue('FFFFFF');
     expect(backgroundField()).toHaveValue('3D5A80');
-    expect(textPicker()).toHaveValue('#f1eee6');
-    expect(ratio()).toBe('6.09');
+    expect(textPicker()).toHaveValue('#ffffff');
+    expect(ratio()).toBe('7.06');
   });
 
   it('simulates color vision in the preview only', async () => {
@@ -122,6 +123,6 @@ describe('App', () => {
     expect(screen.queryByText(/Simulated ratio/)).not.toBeInTheDocument();
     await user.selectOptions(screen.getByRole('combobox', { name: 'Simulate' }), 'achromatopsia');
     expect(screen.getByText(/Simulated ratio \d+\.\d\d:1/)).toBeInTheDocument();
-    expect(ratio()).toBe('6.09'); // the real result never changes
+    expect(ratio()).toBe('7.06'); // the real result never changes
   });
 });
