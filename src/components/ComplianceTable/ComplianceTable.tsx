@@ -40,9 +40,8 @@ export function ComplianceTable({ results }: ComplianceTableProps) {
             <tr key={group}>
               <th scope="row" className={styles.rowHeader}>
                 <span className={styles.label}>{label}</span>
-                <span className={styles.hint} aria-hidden="true">
-                  {hint}
-                </span>
+                <span className="sr-only">: </span>
+                <span className={styles.hint}>{hint}</span>
               </th>
               {LEVELS.map((level) => {
                 const result = find(group, level);

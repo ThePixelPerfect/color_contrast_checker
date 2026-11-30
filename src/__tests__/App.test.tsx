@@ -92,6 +92,24 @@ describe('App', () => {
     expect(textField()).toHaveAttribute('aria-invalid', 'false');
   });
 
+  it('ignores extra digits typed into a full field instead of dropping the last one', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(textField(), 'F', { initialSelectionStart: 1, initialSelectionEnd: 1 });
+    expect(textField()).toHaveValue('3D5A80');
+    expect(textPicker()).toHaveValue('#3d5a80');
+    expect(ratio()).toBe('7.06');
+  });
+
+  it('keeps the first six digits of a long paste into an empty field', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.clear(textField());
+    await user.paste('#767676ff');
+    expect(textField()).toHaveValue('767676');
+    expect(textPicker()).toHaveValue('#767676');
+  });
+
   it('restores the field with Escape', async () => {
     const user = userEvent.setup();
     render(<App />);

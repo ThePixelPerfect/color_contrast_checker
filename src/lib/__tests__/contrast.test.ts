@@ -1,5 +1,13 @@
 import { parseHex, type HexColor } from '../color';
-import { contrastRatio, formatRatio, getContrastReport, rateContrast, relativeLuminance } from '../contrast';
+import {
+  checkCriteria,
+  contrastRatio,
+  CRITERIA,
+  formatRatio,
+  getContrastReport,
+  rateContrast,
+  relativeLuminance,
+} from '../contrast';
 
 describe('relativeLuminance', () => {
   it('matches the WCAG endpoints and primaries', () => {
@@ -55,7 +63,7 @@ describe('formatRatio', () => {
 });
 
 describe('getContrastReport', () => {
-  const passes = (fg: `#${string}`, bg: `#${string}`) =>
+  const passes = (fg: HexColor, bg: HexColor) =>
     Object.fromEntries(getContrastReport(fg, bg).results.map((r) => [`${r.group} ${r.level}`, r.pass]));
 
   it('applies all five WCAG 2.2 thresholds', () => {
@@ -89,10 +97,17 @@ describe('getContrastReport', () => {
     expect(report.results.find((r) => r.group === 'normal' && r.level === 'AA')?.pass).toBe(false);
   });
 
-  it('passes exactly at the threshold', () => {
+  it('rates exactly at the threshold as passing', () => {
     expect(rateContrast(7)).toBe('excellent');
     expect(rateContrast(4.5)).toBe('good');
     expect(rateContrast(3)).toBe('large-only');
     expect(rateContrast(2.99)).toBe('poor');
+  });
+
+  it.each(CRITERIA)('passes $group $level exactly at $minimum:1 and fails just below', (criterion) => {
+    const resultAt = (ratio: number) =>
+      checkCriteria(ratio).find((r) => r.group === criterion.group && r.level === criterion.level);
+    expect(resultAt(criterion.minimum)?.pass).toBe(true);
+    expect(resultAt(criterion.minimum - 1e-9)?.pass).toBe(false);
   });
 });

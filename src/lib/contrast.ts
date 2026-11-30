@@ -64,12 +64,17 @@ export function rateContrast(ratio: number): Rating {
   return 'poor';
 }
 
+/** Pass/fail for every criterion. A ratio exactly at the minimum passes. */
+export function checkCriteria(ratio: number): CriterionResult[] {
+  return CRITERIA.map((c) => ({ ...c, pass: ratio >= c.minimum }));
+}
+
 export function getContrastReport(foreground: HexColor, background: HexColor): ContrastReport {
   const ratio = contrastRatio(foreground, background);
   return {
     ratio,
     label: formatRatio(ratio),
     rating: rateContrast(ratio),
-    results: CRITERIA.map((c) => ({ ...c, pass: ratio >= c.minimum })),
+    results: checkCriteria(ratio),
   };
 }

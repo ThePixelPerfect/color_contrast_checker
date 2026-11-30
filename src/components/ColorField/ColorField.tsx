@@ -1,5 +1,5 @@
 import { useId, useState, type ChangeEvent, type KeyboardEvent } from 'react';
-import { parseHex, sanitizeHexInput, toHexDigits, type HexColor } from '../../lib/color';
+import { MAX_HEX_DIGITS, parseHex, sanitizeHexInput, toHexDigits, type HexColor } from '../../lib/color';
 import styles from './ColorField.module.css';
 
 interface ColorFieldProps {
@@ -38,9 +38,16 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
   const message = hasInvalidChars ? 'Use 0–9, A–F' : pendingShorthand ? 'Enter to apply' : null;
 
   const onDraftChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const next = sanitizeHexInput(e.target.value);
+    let next = sanitizeHexInput(e.target.value);
+    if (next.length > MAX_HEX_DIGITS) {
+      // A full field ignores extra input, like `maxLength`, instead of pushing the last digit out:
+      // typing F after the 3 of 3D5A80 must not apply 3FD5A8. A long paste into a shorter draft
+      // keeps its first six digits, so `#3d5a80ff` still gives 3D5A80.
+      if (draft.length >= MAX_HEX_DIGITS) return;
+      next = next.slice(0, MAX_HEX_DIGITS);
+    }
     setDraft(next);
-    const parsed = next.length === 6 ? parseHex(next) : null;
+    const parsed = next.length === MAX_HEX_DIGITS ? parseHex(next) : null;
     if (parsed && parsed !== value) onChange(parsed);
   };
 

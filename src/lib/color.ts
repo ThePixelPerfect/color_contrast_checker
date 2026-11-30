@@ -34,9 +34,15 @@ export function parseHex(input: string): HexColor | null {
   return `#${digits}`;
 }
 
-/** Strip anything that can't be part of a HEX value as the user types or pastes. */
+/** The most digits a HEX field holds: `rrggbb`. */
+export const MAX_HEX_DIGITS = 6;
+
+/**
+ * Strip the `#` and whitespace that typed or pasted values may carry. Length is left alone,
+ * so the caller can tell a full field receiving extra input from a long value pasted in.
+ */
 export function sanitizeHexInput(input: string): string {
-  return input.replace(/[\s#]/g, '').slice(0, 6);
+  return input.replace(/[\s#]/g, '');
 }
 
 /** Digits shown in the HEX field: uppercase, without `#`. */

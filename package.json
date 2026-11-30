@@ -2,6 +2,15 @@
   "name": "color-contrast-checker",
   "private": true,
   "version": "1.0.0",
+  "description": "Check the WCAG 2.2 contrast ratio between a text color and a background color, with a live preview and color vision simulation.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ThePixelPerfect/color_contrast_checker.git"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

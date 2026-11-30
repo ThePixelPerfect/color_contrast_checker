@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Check the WCAG 2.2 contrast ratio between a text colour and a background colour." />
+    <meta name="description" content="Check the WCAG 2.2 contrast ratio between a text color and a background color." />
     <title>Contrast Checker</title>
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <script>
-      // Apply the saved theme before first paint to avoid a flash.
+      // Apply the theme before first paint to avoid a flash. Keep in sync with src/hooks/useTheme.ts.
       try {
         var t = localStorage.getItem('ccc:theme');
         if (t !== 'light' && t !== 'dark') {

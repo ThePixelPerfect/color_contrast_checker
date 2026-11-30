@@ -30,10 +30,13 @@ describe('parseHex', () => {
 });
 
 describe('sanitizeHexInput', () => {
-  it('drops # and whitespace and caps the length', () => {
+  it('drops # and whitespace', () => {
     expect(sanitizeHexInput('#3D5A80')).toBe('3D5A80');
     expect(sanitizeHexInput(' 3d 5a 80 ')).toBe('3d5a80');
-    expect(sanitizeHexInput('1234567')).toBe('123456');
+  });
+
+  it('leaves the length alone so the field can tell overflow apart', () => {
+    expect(sanitizeHexInput('1234567')).toBe('1234567');
   });
 });
 
